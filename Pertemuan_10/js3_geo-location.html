@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo-Location with JS</title>
+</head>
+
+    <!-- onload="initLocation()" memerintahkan browser untuk langsung menjalankan fungsi initLocation() begitu seluruh halaman selesai dimuat -->
+<body onload="initLocation()">
+    <!-- Elemen wadah (div) dengan id="message" yang menampilkan teks awal saat proses pencarian lokasi berlangsung -->
+    <div id="message">Looking Up Location</div>
+</body>
+
+<script>
+    // Mengambil elemen HTML yang memiliki id="message" agar teks di dalamnya bisa diubah lewat JavaScript
+    var messageDiv = document.getElementById('message');
+
+    // Fungsi utama untuk memulai proses pelacakan lokasi
+    function initLocation() {
+        // Mengecek dan menyimpan objek geolocation dari browser ke dalam variabel
+        var geolocation = navigator.geolocation;
+
+        // Memastikan apakah browser yang digunakan mendukung fitur geolocation
+        if (geolocation) {
+            try {
+                // Meminta posisi koordinat pengguna saat ini.
+                // Jika berhasil, panggil fungsi 'successCallback'. Jika gagal/ditolak, panggil 'errorCallback'.
+                navigator.geolocation.getCurrentPosition(
+                    successCallback,
+                    errorCallback
+                );
+            } catch (err) {
+                // Menangkap error tak terduga saat pemanggilan fungsi dan menampilkannya di layar
+                messageDiv.innerHTML = 'Error';
+            }
+        } else {
+            // Jika browser jadul dan tidak mendukung geolocation, tampilkan pesan ini
+            messageDiv.innerHTML = 'Your browser does not support geolocation.';
+        }
+    }
+
+    // Fungsi yang otomatis dijalankan jika lokasi berhasil ditemukan.
+    // Parameter 'location' berisi data koordinat yang dikirim oleh browser.
+    function successCallback(location) {
+        // Mengganti teks "Looking Up Location" dengan nilai garis lintang (latitude)
+        message.innerHTML = "<p>Latitude: " + location.coords.latitude + "</p>";
+        
+        // Menambahkan (+=) nilai garis bujur (longitude) di bawah baris latitude
+        message.innerHTML += "<p>Longitude: " + location.coords.longitude + "</p>";
+    }
+
+    // Fungsi yang otomatis dijalankan jika lokasi gagal ditemukan (misalnya izin ditolak pengguna atau GPS mati)
+    function errorCallback() {
+        // Mengubah teks pada elemen div menjadi pesan error
+        messageDiv.innerHTML = 'There was an error looking up your position';
+    }
+</script>
+
+</body>
+</html>

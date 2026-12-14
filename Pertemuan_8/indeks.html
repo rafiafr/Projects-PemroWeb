@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penulisan Javascript</title>
+    <script type = "text/jacascript">
+    function example1() {
+        alert("Ini contoh penulisan javascript");
+        alert("Ini contoh penulisan javascript 2");
+    }
+    </script>
+</head>
+<body>
+    <button type="button" onclick="example1();">Klik Saya</button>
+
+    <hr>
+
+    <h1 id="judul">Belajar Javascript</h1>
+    <button id="ubah" type="button">Ubah Judul</button>
+    <p id="info">Tombol belum diklik</p>
+
+    <form action="">
+        <input type="button" value="Inline"
+        onclick="window.alert('Ini script inline javascript')">
+        <input type="button" value="Klik Saya"
+        onclick="confirm('Apakah anda yakin?');">
+        <input type="button" value="Komentar"
+        onclick="prompt('Apakah anda yakin?');">
+    </form>
+    <!-- <button onclick="document.getElementById('gambar').src='pop.jpg'">Ganti Gambar</button>
+    <img id="gambar" src="not-pop.jpg" alt="Gambar" width="200px"> -->
+    <script>
+        // document.write("<h1>Halo, Javascript!</h1>");
+        
+        const judul = document.getElementById("judul");
+        const tombol = document.getElementById("ubah");
+        const info = document.getElementById("info");
+
+        tombol.addEventListener("click", function () {
+            judul.textContent = "Judul baru";
+            info.textContent = "Judul tab: " + document.title;
+            console.log(window.location.protocol);
+
+            judul.style.color = "red";
+            
+        });
+        
+    </script>
+
+    <hr>
+
+    <pre id="hasil"></pre>
+    <script>
+        teks = "12.4999999999999999";
+        angka = Number(teks);
+        bulat = Math.round(angka);
+        terbesar = Math.max(angka, 10, 15);
+        valid = Number.isFinite(angka);
+
+        document.getElementById("hasil").textContent = [
+            "Nilai asli = " + (teks),
+            "Setelah dikonversi + 2 = " + (angka + 2),
+            "Pembulatan = " + bulat,
+            "Terbesar = " + terbesar,
+            "Angka terbatas = " + valid
+        ].join(" cihuy\n");
+    </script>
+
+    <hr>
+
+    <h2>Nilai akhir</h2>
+    <script>
+        function hitungNilaiAkhir(tugas, ujian) {
+            return tugas * 0.4 + ujian * 0.6;
+        }
+    </script>
+
+    <button type="button"
+        onclick="alert(hitungNilaiAkhir(prompt('Nilai tugas Rani'), prompt('Nilai ujian Rani')));">
+        Hitung Nilai Akhir Rani
+    </button>
+
+    <hr>
+
+    <h3>Variabel dan tipe data</h2>
+    <script>
+        var nama = "Rani";
+        let nilai = 0;
+        var lulus = nilai >= 75;
+
+        document.write("<h2>Nama: " + nama + "</h2>");
+        document.write("<p>Nilai: " + nilai + "</p>");
+        document.write("<p>Lulus: " + lulus + "</p>");
+    </script>
+
+    <!-- <script src="pesan.js"></script> -->
+</body>
+</html>

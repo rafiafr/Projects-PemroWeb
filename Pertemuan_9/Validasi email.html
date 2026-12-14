@@ -1,0 +1,46 @@
+<html> 
+<head> 
+</head> 
+<script type="text/javascript">
+    function dicek()
+    {
+        var teks=document.formku.tvar1.value;
+        var at=teks.indexOf("@");
+        var dot=teks.lastIndexOf(".");
+
+        if (at<0) {
+            alert("EMAIL SALAH !");}
+
+        else if (dot<0) { 
+            alert("EMAIL TIDAK LENGKAP !"); }
+
+        else { 
+            alert("EMAIL OK !"); }
+    }
+</script>
+<body> 
+
+    <form name="formku">
+        Masukkan alamat e-mail : 
+        <input type="text" name="tvar1"/>
+        <input type="button" value="Cek" name="cmdcek" onclick="dicek()" />
+    </form>
+    Perulangan menggunakan FOR dan WHILE dapat digunakan untuk menampilkan nilai dari sebuah variabel. Berikut contoh penggunaannya : <br/><br/>
+    <script type="text/javascript">
+        document.write("Perulangan menggunakan FOR : <br/>");
+        for ($i=1;$i<=5;$i++)
+        {
+            document.write("nilai i ke : ",$i,"<br/>");
+        }
+        document.write("<br/>Perulangan menggunakan WHILE : <br/>");
+        var $x=1;
+        while ($x<=5)
+        {
+            document.write("nilai x ke : ",$x,"<br/>");
+            $x++;
+        }
+    </script>
+
+
+</body> 
+</html> 

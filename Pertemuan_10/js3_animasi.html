@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasi dengan JS</title>
+</head>
+<!-- onload="init();" menjalankan fungsi init() begitu halaman web selesai dimuat -->
+<body onload="init();">
+    <h1>Animasi dengan JS</h1>
+    <!-- Elemen paragraf dengan id="original" yang menjadi target animasi -->
+    <p id="original">ini tulisan jalan-jalan hlo....</p>
+</body>
+
+<script type="text/javascript">
+    // 1. Fungsi untuk menggerakkan paragraf piksel demi piksel
+    function move_paragraph() {
+        // Menggabungkan angka posisi saat ini dengan satuan "px" (contoh: "15px")
+        next = current + "px";
+        
+        // Menambah nilai posisi sebesar 1 piksel untuk langkah berikutnya
+        current += 1;
+        
+        // Jika posisi sudah melewati batas 300 piksel ke kanan, kembalikan ke 0 (kiri awal)
+        if (current > 300) {
+            current = 0;
+        }
+        
+        // Mengubah jarak kiri (CSS 'left') pada elemen paragraf agar posisinya bergeser
+        paragraph.style.left = next;
+        
+        // Menentukan jeda waktu animasi dalam milidetik (18 milidetik)
+        var rate = 18;
+        
+        // Memanggil kembali fungsi move_paragraph itu sendiri setelah jeda 18 ms (rekursi)
+        // Ini yang menciptakan efek gerakan terus-menerus
+        setTimeout(move_paragraph, rate);
+    }
+
+    // 2. Fungsi inisialisasi (persiapan awal) sebelum animasi dimulai
+    function init() {
+        // Mengambil elemen paragraf berdasarkan id="original"
+        // (Catatan: Tanpa 'var'/'let', variabel 'paragraph' dan 'current' otomatis menjadi variabel global)
+        paragraph = document.getElementById("original");
+        
+        // Mengubah posisi CSS menjadi 'absolute' agar properti 'left' bisa berfungsi menggeser elemen
+        paragraph.style.position = "absolute";
+        
+        // Mengatur titik awal koordinat kiri di angka 0
+        current = 0;
+        
+        // Memulai pergerakan pertama kali
+        move_paragraph();
+    }
+</script>
+
+</html>

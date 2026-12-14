@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses File dengan JS</title>
+</head>
+<html>
+<head>
+    <title>JavaScript accesses local files</title>
+
+    <script type="text/javascript">
+        // 1. Fungsi yang dijalankan jika file yang dipilih lolos validasi (berupa gambar)
+        function acknowledge(file_handle) {
+            // Mengambil ukuran file dalam satuan byte
+            var size = file_handle.size;
+            // Mengambil nama lengkap file beserta ekstensinya
+            var fname = file_handle.name;
+            
+            // Menyusun kalimat informasi untuk ditampilkan kepada pengguna
+            var message = "You have chosen the file '" + 
+                fname + "'. This appears to be a recognizable image, totaling " + 
+                size + " bytes in size.";
+            
+            // Memunculkan jendela pop-up peringatan (alert) berisi pesan tersebut
+            alert(message);
+        }
+
+        // 2. Fungsi yang dijalankan jika file tidak memiliki ekstensi atau formatnya tidak sesuai
+        function complain(fname) {
+            var message = "The file named '" + fname + "' does not appear to have an acceptable extension.";
+            alert(message);
+        }
+
+        // 3. Fungsi utama yang dipicu saat pengguna selesai memilih file dari komputer/HP
+        // Parameter 'item' merujuk pada elemen <input type="file"> itu sendiri
+        function handle_file_selection(item) {
+            // Mengambil file pertama yang dipilih pengguna (indeks ke-0 dari daftar file)
+            var f = item.files[0];
+            // Mengambil nama file tersebut (contoh: "foto_liburan.JPG")
+            var fname = f.name;
+            
+            // Mencari posisi titik ('.') paling terakhir pada nama file untuk memisahkan ekstensinya
+            var last_index = fname.lastIndexOf('.');
+            
+            // Jika tidak ditemukan tanda titik sama sekali (hasilnya -1), berarti file tidak punya ekstensi
+            if (last_index == -1) {
+                complain(fname); // Panggil fungsi keluhan/error
+                return;          // Hentikan proses fungsi agar tidak lanjut ke baris bawah
+            }
+
+            // Mengambil teks setelah tanda titik terakhir (contoh: dari "foto.JPG" diambil "JPG")
+            var ext = fname.substr(last_index + 1);
+
+            // Mengubah ekstensi menjadi huruf kecil semua (toLowerCase), lalu mengecek
+            // apakah ekstensi tersebut ada di dalam daftar objek yang diizinkan ('gif', 'jpg', 'png', 'tif')
+            if (ext.toLowerCase() in {'gif': '','jpg': '','png': '','tif': ''}) {
+                // Jika cocok, panggil fungsi acknowledge sambil mengirimkan objek file 'f'
+                acknowledge(f);
+            } else {
+                // Jika tidak cocok (misalnya .pdf atau .docx), panggil fungsi complain
+                complain(fname);
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>JavaScript accesses local files</h1>
+    
+    <!-- Tombol untuk memilih file dari perangkat.
+        Event 'onchange' akan langsung memanggil handle_file_selection(this) begitu file dipilih -->
+    <input type='file' onchange='handle_file_selection(this);' />
+</body>
+</html>
